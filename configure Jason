@@ -1,0 +1,19 @@
+{
+  "alliance": {
+    "name": "Seven Forms Academy",
+    "swgohGgUrl": "https://swgoh.gg/g/recruitment/alliances/514/seven-forms-academy/"
+  },
+  "guilds": [
+    { "allyCode": "234687258", "note": "Replace with the ally code of any member of this guild. Add one entry per guild." }
+  ],
+  "activeWithinDays": 3,
+  "quietWithinDays": 7,
+  "recruitment": {
+    "open": true,
+    "headline": "Join Seven Forms Academy",
+    "about": "Seven Forms Academy is a guild that focuses on helping players grow and improve in Star Wars: Galaxy of Heroes. We offer a supportive community, regular events, and guidance for both new and experienced players.",
+    "requirements": ["Discord membership", "Active participation in guild events", "Minimum GP of 1.5M"],
+    "contact": { "discord": "", "https://discord.gg/4mSDva99eH": "" }
+  }
+}
+
