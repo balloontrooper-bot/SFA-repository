@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven Forms Academy</title>
+<style>
+:root{--bg:#0f1a2b;--panel:#172740;--line:#2a3f5f;--ink:#e9eef6;--muted:#94a7c0;--gold:#d9a441;--ok:#5fbf8f;--warn:#d9a441;--bad:#d1665f;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{max-width:1000px;margin:0 auto;padding:0 20px 64px}
+header.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:64px 0 40px;border-bottom:1px solid var(--line)}
+h1{font:600 clamp(2.4rem,7vw,4.4rem)/1.02 var(--serif);margin:0 0 16px;letter-spacing:-.01em}
+.lede{color:var(--muted);max-width:34em;margin:0}
+.lede b{color:var(--ink);font-weight:600}
+.blades{display:flex;gap:7px;align-items:flex-end;height:120px;flex:none}
+.blades i{display:block;width:7px;border-radius:4px 4px 1px 1px;background:var(--c);box-shadow:0 0 14px var(--c)}
+nav{display:flex;gap:22px;padding:14px 0;position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}
+nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--ink)}
+section{padding:44px 0 0}
+h2{font:600 1.7rem/1.2 var(--serif);margin:0 0 18px}
+.recruit{display:grid;grid-template-columns:1.3fr 1fr;gap:32px}
+.recruit ul{margin:0;padding-left:1.2em}.recruit li{margin:6px 0}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.85rem;border:1px solid var(--line)}
+.badge.open{color:var(--ok);border-color:var(--ok)}.badge.closed{color:var(--bad);border-color:var(--bad)}
+.btn{display:inline-block;margin:8px 10px 0 0;padding:10px 18px;border-radius:6px;background:var(--gold);color:#1a1405;font-weight:600;text-decoration:none}
+.btn.alt{background:none;color:var(--ink);border:1px solid var(--line)}
+.guilds{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 20px}
+.guilds div{background:var(--panel);border-left:3px solid var(--gold);padding:10px 14px;border-radius:0 6px 6px 0}
+.guilds small{display:block;color:var(--muted)}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:500;cursor:pointer;user-select:none}
+th[aria-sort]{color:var(--gold)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--muted)}
+.dot.active{background:var(--ok)}.dot.quiet{background:var(--warn)}.dot.inactive{background:var(--bad)}
+.role-Leader,.role-Officer{color:var(--gold)}
+.history{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.chart{background:var(--panel);border-radius:8px;padding:14px}
+.chart svg{width:100%;height:auto;display:block}
+.chart p{margin:8px 0 0;color:var(--muted);font-size:.9rem}
+.events{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line)}
+.events li{margin:0 0 14px;position:relative}
+.events li:before{content:"";position:absolute;left:-20px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--c,var(--muted))}
+.events time{color:var(--muted);font-size:.85rem;display:block}
+.empty,footer{color:var(--muted)}
+footer{margin-top:56px;font-size:.9rem}
+@media(max-width:720px){.recruit,.history{grid-template-columns:1fr}.blades{height:70px}header.hero{padding-top:40px}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <div>
+    <h1 id="title">Seven Forms Academy</h1>
+    <p class="lede" id="lede">Loading alliance data.</p>
+  </div>
+  <div class="blades" aria-hidden="true">
+    <i style="--c:#4f8fe0;height:58%"></i><i style="--c:#3fb6a8;height:74%"></i><i style="--c:#5fbf6a;height:90%"></i><i style="--c:#d9a441;height:100%"></i><i style="--c:#d1665f;height:86%"></i><i style="--c:#a56bd6;height:70%"></i><i style="--c:#e8eef6;height:52%"></i>
+  </div>
+</header>
+<nav aria-label="Sections"><a href="#join">Join us</a><a href="#roster">Roster</a><a href="#history">History</a></nav>
+
+<section id="join"><h2>Join us</h2><div class="recruit" id="recruit"></div></section>
+<section id="roster"><h2>Roster</h2><div class="guilds" id="guilds"></div><div class="wrap"><table id="tbl"></table></div></section>
+<section id="history"><h2>History</h2><div class="history"><div class="chart" id="chart"></div><ol class="events" id="events"></ol></div></section>
+<footer id="foot"></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>n>=1e9?(n/1e9).toFixed(2)+"B":n>=1e6?(n/1e6).toFixed(1)+"M":n.toLocaleString();
+const day=s=>s?new Date(s).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}):"—";
+const get=async f=>{const r=await fetch("data/"+f+"?"+Date.now());if(!r.ok)throw new Error(f);return r.json()};
+const EV={joined:["#5fbf8f","joined"],left:["#d1665f","left"],role:["#d9a441","changed role"],moved:["#4f8fe0","moved guilds"],start:["#94a7c0",""]};
+let members=[],meta={},sortKey="gp",sortDir=-1;
+
+function status(m){
+  if(!m.lastActive)return["","No data"];
+  const d=(Date.now()-new Date(m.lastActive))/864e5;
+  return d<=meta.activeWithinDays?["active","Active"]:d<=meta.quietWithinDays?["quiet","Quiet"]:["inactive","Inactive"];
+}
+function renderTable(){
+  const multi=meta.alliance.guilds.length>1;
+  const cols=[["name","Player"],["role","Role"],...(multi?[["guild","Guild"]]:[]),["level","Level",1],["gp","Power",1],["joined","Joined"],["lastActive","Status"]];
+  const rows=[...members].sort((a,b)=>{const x=a[sortKey]??"",y=b[sortKey]??"";return(x>y?1:x<y?-1:0)*sortDir});
+  $("tbl").innerHTML="<thead><tr>"+cols.map(([k,l,n])=>`<th class="${n?"n":""}" data-k="${k}" tabindex="0" ${k===sortKey?`aria-sort="${sortDir>0?"ascending":"descending"}"`:""}>${l}</th>`).join("")+"</tr></thead><tbody>"+
+  rows.map(m=>{const[c,t]=status(m);return`<tr><td>${esc(m.name)}</td><td class="role-${m.role}">${m.role}</td>${multi?`<td>${esc(m.guild)}</td>`:""}<td class="n">${m.level}</td><td class="n">${fmt(m.gp)}</td><td>${day(m.joined)}</td><td><span class="dot ${c}"></span>${t}</td></tr>`}).join("")+"</tbody>";
+  $("tbl").querySelectorAll("th").forEach(th=>{const go=()=>{const k=th.dataset.k;sortDir=k===sortKey?-sortDir:(k==="gp"||k==="level"||k==="lastActive"||k==="joined"?-1:1);sortKey=k;renderTable()};th.onclick=go;th.onkeydown=e=>{if(e.key==="Enter")go()}});
+}
+function renderChart(h){
+  if(h.length<2){$("chart").innerHTML='<p class="empty">Power history appears after the second daily sync.</p>';return}
+  const W=480,H=200,p=10,mn=Math.min(...h.map(x=>x.gp)),mx=Math.max(...h.map(x=>x.gp)),r=(mx-mn)||1;
+  const pts=h.map((x,i)=>[p+i*(W-2*p)/(h.length-1),H-p-(x.gp-mn)/r*(H-2*p)]);
+  $("chart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Alliance galactic power over time"><polyline fill="none" stroke="#d9a441" stroke-width="2.5" points="${pts.map(q=>q.join(",")).join(" ")}"/></svg><p>Galactic power: ${fmt(h[0].gp)} on ${day(h[0].date)} to ${fmt(h.at(-1).gp)} on ${day(h.at(-1).date)}</p>`;
+}
+function renderEvents(ev){
+  if(!ev.length){$("events").innerHTML='<li class="empty">No changes recorded yet.</li>';return}
+  $("events").innerHTML=[...ev].reverse().slice(0,60).map(e=>{const[c,v]=EV[e.type]||EV.start;
+    const text=e.type==="start"?esc(e.detail):e.type==="role"||e.type==="moved"?`${esc(e.player)} ${v}: ${esc(e.detail)}`:`${esc(e.player)} ${v} ${esc(e.guild)}`;
+    return`<li style="--c:${c}"><time>${day(e.date)}</time>${text}</li>`}).join("");
+}
+function renderRecruit(c){
+  const r=c.recruitment,ct=r.contact||{};
+  const reqs=(r.requirements||[]).map(x=>`<li>${esc(x)}</li>`).join("");
+  $("recruit").innerHTML=`<div><p><span class="badge ${r.open?"open":"closed"}">${r.open?"Recruiting now":"Not recruiting"}</span></p><h3 style="font:600 1.25rem var(--serif);margin:0 0 8px">${esc(r.headline)}</h3><p>${esc(r.about)}</p>${ct.applyUrl?`<a class="btn" href="${esc(ct.applyUrl)}">Apply</a>`:""}${ct.discord?`<a class="btn alt" href="${esc(ct.discord)}">Join our Discord</a>`:""}</div><div><h3 style="font:600 1.1rem var(--serif);margin:0 0 8px">What we ask</h3><ul>${reqs}</ul></div>`;
+}
+(async()=>{
+  try{
+    const[l,c,ev,h]=await Promise.all([get("latest.json"),get("config.json"),get("events.json"),get("gp_history.json")]);
+    meta=l;members=l.members;const a=l.alliance;
+    document.title=a.name;$("title").textContent=a.name;
+    $("lede").innerHTML=`<b>${a.memberCount}</b> members across ${a.guilds.length} ${a.guilds.length>1?"guilds":"guild"} hold <b>${fmt(a.gp)}</b> galactic power.`;
+    $("guilds").innerHTML=a.guilds.map(g=>`<div>${esc(g.name)}<small>${g.memberCount} members, ${fmt(g.gp)} power</small></div>`).join("");
+    $("foot").innerHTML=`Data refreshes daily. Last sync ${new Date(l.updated).toLocaleString()}. ${c.alliance.swgohGgUrl?`<a href="${esc(c.alliance.swgohGgUrl)}">View on swgoh.gg</a>`:""}`;
+    renderRecruit(c);renderTable();renderChart(h);renderEvents(ev);
+  }catch(e){
+    $("lede").textContent="No data yet. Run the Sync and deploy workflow once to generate it.";
+  }
+})();
+</script>
+</body>
+</html>
